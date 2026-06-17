@@ -1,12 +1,12 @@
 # organ
 
-Cross-device repository orchestration + custom-TCP large-binary sync tool. Built in C++17 with FTXUI TUI interface.
+Cross-device repository orchestration + custom binary sync tool. Built in C++17 with FTXUI.
 
-## What It Does
+<img width="1538" height="281" alt="image" src="https://github.com/user-attachments/assets/4f2dcf86-d47a-4284-8bf8-b2094e4e4405" />
 
-**organ** synchronizes Git repositories across multiple devices using:
-- **TUI interface** for managing repos and devices
-- **Custom binary sync protocol** over TCP for efficient large-file transfers
+**organ** synchronizes Git repositories across multiple devices using a custom protocol over TCP.
+
+Cool features: 
 - **Remote registry** integration (GitHub/GitLab) for repository discovery
 - **SHA-256 verification** and resumable transfers
 
@@ -14,15 +14,15 @@ Cross-device repository orchestration + custom-TCP large-binary sync tool. Built
 
 ### Module Map
 
-- **config** (`src/config.cpp`, `include/organ/config.hpp`) — Load/save TOML configuration (settings, devices, repos cache)
-- **registry** (`src/registry.cpp`) — Fetch repository metadata from GitHub/GitLab APIs
-- **layout** (`src/layout.cpp`) — Scan filesystem for local Git repositories
-- **sync** (`src/sync/{protocol,server,client}.cpp`) — Custom TCP protocol, server listener, client puller
-  - `protocol.cpp` — Message serialization (framing, SHA-256 hashing via OpenSSL EVP)
-  - `server.cpp` — Serve files from repo root over custom protocol
-  - `client.cpp` — Pull files from remote peer, with resumable transfers
-- **tui** (`src/tui/{app,views}.cpp`) — FTXUI-based interactive interface
-- **types** (`include/organ/types.hpp`) — Shared data structures (Repo, Device, LayoutEntry, FileMeta, AppState, SyncStatus)
+- **config** (`src/config.cpp`, `include/organ/config.hpp`) - Load/save TOML configuration (settings, devices, repos cache)
+- **registry** (`src/registry.cpp`) - Fetch repository metadata from GitHub/GitLab APIs
+- **layout** (`src/layout.cpp`) - Scan filesystem for local Git repositories
+- **sync** (`src/sync/{protocol,server,client}.cpp`) - Custom TCP protocol, server listener, client puller
+  - `protocol.cpp` - Message serialization (framing, SHA-256 hashing via OpenSSL EVP)
+  - `server.cpp` - Serve files from repo root over custom protocol
+  - `client.cpp` - Pull files from remote peer, with resumable transfers
+- **tui** (`src/tui/{app,views}.cpp`) - FTXUI-based interactive interface
+- **types** (`include/organ/types.hpp`) - Shared data structures (Repo, Device, LayoutEntry, FileMeta, AppState, SyncStatus)
 
 ## Build Instructions
 
@@ -68,10 +68,10 @@ gitlab_host = "https://gitlab.com"
 this_device_name = "default"
 ```
 
-- **github_token** — GitHub personal access token (required for `sync-registry`)
-- **gitlab_token** — GitLab personal access token (optional, for GitLab instances)
-- **gitlab_host** — GitLab instance URL (default: GitLab.com)
-- **this_device_name** — Identifier for this device in the peer network
+- **github_token** - GitHub personal access token (required for `sync-registry`)
+- **gitlab_token** - GitLab personal access token (optional, for GitLab instances)
+- **gitlab_host** - GitLab instance URL (default: GitLab.com)
+- **this_device_name** - Identifier for this device in the peer network
 
 ### devices.toml
 ```toml
@@ -93,18 +93,15 @@ Auto-generated cache of fetched repositories (via `sync-registry`). Do not edit 
 
 ## Environment Variables
 
-- **GH_TOKEN** — GitHub personal access token (for `sync-registry`, falls back to config)
-- **GITLAB_TOKEN** — GitLab personal access token (for `sync-registry`, falls back to config)
+- **GH_TOKEN** - GitHub personal access token (for `sync-registry`, falls back to config)
+- **GITLAB_TOKEN** - GitLab personal access token (for `sync-registry`, falls back to config)
 
 ## Dependencies
 
-- **FTXUI** — Terminal UI framework
-- **nlohmann/json** — JSON parsing
-- **toml++** — TOML parsing
-- **OpenSSL** — Cryptography (SHA-256)
-- **libcurl** — HTTP for registry fetching
-- **pthreads** — Threading
+- **FTXUI** - Terminal UI framework
+- **nlohmann/json** - JSON parsing
+- **toml++** - TOML parsing
+- **OpenSSL** - Cryptography (SHA-256)
+- **libcurl** - HTTP for registry fetching
+- **pthreads** - Threading
 
-## License
-
-See LICENSE file.
