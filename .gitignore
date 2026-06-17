@@ -1,0 +1,34 @@
+# Build artifacts
+build/
+cmake-build-*/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.project
+.cproject
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated
+*.o
+*.a
+*.so
+*.dylib
+/organ
+
+# Misc
+*.user
+*.qbs.user
+.env
+.DS_Store
+node_modules/
