@@ -16,6 +16,23 @@ with sha256 skip + partial resume confirmed end-to-end. Known gaps below.
 - [ ] **Concurrent / multi-file transfer** — chunk transfer is single-file
   sequential. Fine for overnight, but parallelizing files would speed large repos.
 
+## Security (must-have before internet exposure)
+
+> **Current state:** the sync protocol is **plaintext and unauthenticated**. Safe
+> only on a LAN or wrapped in a tunnel (Tailscale/WireGuard/SSH `-L`). Do NOT expose
+> `serve` directly to the open internet (e.g. a public-IP port-forward) until the
+> items below land — any stranger who reaches the port can pull every file in
+> `repo_root`, and all transfers are readable in transit.
+
+- [ ] **Encryption on the wire** — wrap the TCP protocol in TLS (or require a
+  WireGuard/Tailscale tunnel). Right now file contents transfer in cleartext.
+- [ ] **Authentication** — shared secret / token / key handshake on connect so only
+  authorized peers can pull. Currently anyone who connects gets the manifest.
+- [ ] **IP allowlist** — optional bind address + peer allowlist so `serve` does not
+  answer arbitrary clients even if the port is reachable.
+- [ ] Note: chunk requests are already bounded to the manifest index (no arbitrary
+  path traversal outside `repo_root`), but everything *inside* it is pullable.
+
 ## Later (nice-to-have)
 
 - [ ] Progress bar in TUI Sync view (ProgressCallback is already plumbed).
